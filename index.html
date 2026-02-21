@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaCloud - Solusi Cloud Hosting Terbaik Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#06b6d4',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'gradient': 'gradient 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .bg-gradient-animate {
+            background: linear-gradient(-45deg, #6366f1, #8b5cf6, #06b6d4, #6366f1);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        .grid-pattern {
+            background-image: radial-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        .glow {
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
+        }
+        .domain-input:focus {
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-darker text-gray-100 font-sans overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="glass border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center glow">
+                            <i data-lucide="cloud" class="text-white w-6 h-6"></i>
+                        </div>
+                        <span class="font-display font-bold text-2xl tracking-tight">Nexa<span class="text-primary">Cloud</span></span>
+                    </div>
+                    
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#domain" class="text-gray-300 hover:text-white transition-colors font-medium">Domain</a>
+                        <a href="#hosting" class="text-gray-300 hover:text-white transition-colors font-medium">Hosting</a>
+                        <a href="#vps" class="text-gray-300 hover:text-white transition-colors font-medium">VPS</a>
+                        <a href="#features" class="text-gray-300 hover:text-white transition-colors font-medium">Fitur</a>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <button class="hidden md:block text-gray-300 hover:text-white font-medium">Login</button>
+                        <button class="bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white px-6 py-2.5 rounded-full font-medium transition-all transform hover:scale-105 glow">
+                            Daftar Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden grid-pattern">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse-slow"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 4s;"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center space-x-2 glass px-4 py-2 rounded-full mb-8 animate-float">
+                <span class="flex h-2 w-2 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+                </span>
+                <span class="text-sm font-medium text-gray-300">Server Baru di Jakarta & Singapore</span>
+            </div>
+
+            <h1 class="font-display font-bold text-5xl md:text-7xl lg:text-8xl leading-tight mb-6">
+                Cloud Hosting <br>
+                <span class="text-gradient">Cepat & Handal</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed">
+                Performa enterprise dengan harga yang terjangkau. 
+                Uptime 99.9% dengan dukungan teknis 24/7.
+            </p>
+
+            <!-- Domain Search -->
+            <div class="max-w-3xl mx-auto mb-12">
+                <div class="glass p-2 rounded-2xl flex flex-col md:flex-row gap-2">
+                    <div class="flex-1 relative">
+                        <i data-lucide="search" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5"></i>
+                        <input type="text" placeholder="Cari nama domain Anda..." 
+                            class="domain-input w-full pl-12 pr-4 py-4 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-all text-lg">
+                    </div>
+                    <select class="md:w-32 px-4 py-4 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-primary cursor-pointer">
+                        <option>.com</option>
+                        <option>.id</option>
+                        <option>.co.id</option>
+                        <option>.net</option>
+                        <option>.org</option>
+                    </select>
+                    <button class="bg-gradient-to-r from-primary to-secondary hover:from-primary/90 hover:to-secondary/90 text-white px-8 py-4 rounded-xl font-semibold transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+                        Cari Domain
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 mt-6 text-sm text-gray-400">
+                    <span class="flex items-center gap-1"><i data-lucide="check" class="w-4 h-4 text-accent"></i> .com Rp 120.000/tahun</span>
+                    <span class="flex items-center gap-1"><i data-lucide="check" class="w-4 h-4 text-accent"></i> .id Rp 180.000/tahun</span>
+                    <span class="flex items-center gap-1"><i data-lucide="check" class="w-4 h-4 text-accent"></i> SSL Gratis</span>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto pt-12 border-t border-white/10">
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-display font-bold text-white mb-1">50K+</div>
+                    <div class="text-gray-400 text-sm">Domain Aktif</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-display font-bold text-white mb-1">99.9%</div>
+                    <div class="text-gray-400 text-sm">Uptime</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-display font-bold text-white mb-1">24/7</div>
+                    <div class="text-gray-400 text-sm">Dukungan Teknis</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-display font-bold text-white mb-1">3</div>
+                    <div class="text-gray-400 text-sm">Data Center</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-gray-400"></i>
+        </div>
+    </section>
+
+    <!-- Pricing Section - Hosting -->
+    <section id="hosting" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-4xl md:text-5xl mb-4">Pilih Paket <span class="text-gradient">Hosting</span></h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Performa tinggi dengan harga terjangkau. Semua paket include SSL gratis dan backup harian.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Starter -->
+                <div class="glass-card rounded-2xl p-8 hover:transform hover:scale-105 transition-all duration-300 group">
+                    <div class="mb-6">
+                        <h3 class="font-display font-bold text-2xl mb-2">Starter</h3>
+                        <p class="text-gray-400 text-sm">Untuk website personal</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-4xl font-display font-bold">Rp 25.000</span>
+                        <span class="text-gray-400">/bulan</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-300">
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> 5 GB SSD Storage</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> Unlimited Bandwidth</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> 1 Website</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> SSL Gratis</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> Email Account 5</li>
+                    </ul>
+                    <button class="w-full py-3 border border-white/20 rounded-xl font-semibold hover:bg-white hover:text-dark transition-all">Pilih Paket</button>
+                </div>
+
+                <!-- Business (Popular) -->
+                <div class="relative rounded-2xl p-8 bg-gradient-to-b from-primary/20 to-secondary/20 border border-primary/50 transform scale-105 glow">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-gradient-to-r from-primary to-secondary text-white px-4 py-1 rounded-full text-sm font-semibold">Paling Populer</span>
+                    </div>
+                    <div class="mb-6 pt-4">
+                        <h3 class="font-display font-bold text-2xl mb-2">Business</h3>
+                        <p class="text-gray-400 text-sm">Untuk bisnis dan UKM</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-4xl font-display font-bold">Rp 85.000</span>
+                        <span class="text-gray-400">/bulan</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-300">
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> 50 GB NVMe SSD</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> Unlimited Bandwidth</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> 10 Website</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> SSL Wildcard</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> Email Unlimited</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> Daily Backup</li>
+                    </ul>
+                    <button class="w-full py-3 bg-gradient-to-r from-primary to-secondary rounded-xl font-semibold hover:opacity-90 transition-all">Pilih Paket</button>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="glass-card rounded-2xl p-8 hover:transform hover:scale-105 transition-all duration-300">
+                    <div class="mb-6">
+                        <h3 class="font-display font-bold text-2xl mb-2">Enterprise</h3>
+                        <p class="text-gray-400 text-sm">Untuk high traffic</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-4xl font-display font-bold">Rp 250.000</span>
+                        <span class="text-gray-400">/bulan</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-300">
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> 200 GB NVMe SSD</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> Unlimited Bandwidth</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> Unlimited Website</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> SSL Wildcard</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> Dedicated IP</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check" class="w-5 h-5 text-accent"></i> Priority Support</li>
+                    </ul>
+                    <button class="w-full py-3 border border-white/20 rounded-xl font-semibold hover:bg-white hover:text-dark transition-all">Pilih Paket</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VPS Section -->
+    <section id="vps" class="py-24 bg-dark relative overflow-hidden">
+        <div class="absolute inset-0 grid-pattern opacity-50"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="font-display font-bold text-4xl md:text-5xl mb-6">VPS <span class="text-gradient">Cloud KVM</span></h2>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Virtual Private Server dengan teknologi KVM yang memberikan performa dedicated. 
+                        Full root access dengan NVMe SSD storage untuk kecepatan maksimal.
+                    </p>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="zap" class="w-6 h-6 text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1">Instant Provisioning</h4>
+                                <p class="text-gray-400">VPS aktif dalam 60 detik setelah pembayaran</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="shield" class="w-6 h-6 text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1">DDoS Protection</h4>
+                                <p class="text-gray-400">Proteksi serangan DDoS hingga 1 Tbps gratis</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="hard-drive" class="w-6 h-6 text-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1">NVMe SSD</h4>
+                                <p class="text-gray-400">Storage 10x lebih cepat dari SSD biasa</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="bg-gradient-to-r from-primary to-secondary text-white px-8 py-4 rounded-xl font-semibold hover:opacity-90 transition-all flex items-center gap-2">
+                        Lihat Detail VPS
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="grid gap-4">
+                    <div class="glass-card rounded-2xl p-6 flex justify-between items-center hover:border-primary/50 transition-all cursor-pointer group">
+                        <div>
+                            <h4 class="font-display font-bold text-xl mb-1">VPS Basic</h4>
+                            <p class="text-gray-400 text-sm">1 vCPU • 2 GB RAM • 50 GB NVMe</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-display font-bold text-2xl text-gradient">Rp 100K</div>
+                            <div class="text-gray-400 text-sm">/bulan</div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-2xl p-6 flex justify-between items-center hover:border-primary/50 transition-all cursor-pointer group border-primary/30 bg-primary/5">
+                        <div class="flex items-center gap-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-display font-bold text-xl mb-1">VPS Pro</h4>
+                                    <span class="bg-primary/20 text-primary text-xs px-2 py-1 rounded-full">Best Value</span>
+                                </div>
+                                <p class="text-gray-400 text-sm">2 vCPU • 4 GB RAM • 100 GB NVMe</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-display font-bold text-2xl text-gradient">Rp 200K</div>
+                            <div class="text-gray-400 text-sm">/bulan</div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-2xl p-6 flex justify-between items-center hover:border-primary/50 transition-all cursor-pointer group">
+                        <div>
+                            <h4 class="font-display font-bold text-xl mb-1">VPS Business</h4>
+                            <p class="text-gray-400 text-sm">4 vCPU • 8 GB RAM • 200 GB NVMe</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-display font-bold text-2xl text-gradient">Rp 400K</div>
+                            <div class="text-gray-400 text-sm">/bulan</div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-2xl p-6 flex justify-between items-center hover:border-primary/50 transition-all cursor-pointer group">
+                        <div>
+                            <h4 class="font-display font-bold text-xl mb-1">VPS Enterprise</h4>
+                            <p class="text-gray-400 text-sm">8 vCPU • 16 GB RAM • 500 GB NVMe</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-display font-bold text-2xl text-gradient">Rp 800K</div>
+                            <div class="text-gray-400 text-sm">/bulan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section id="features" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-display font-bold text-4xl md:text-5xl mb-4">Mengapa Memilih <span class="text-gradient">NexaCloud</span>?</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card rounded-2xl p-8 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/20 flex items-center justify-center mb-6">
+                        <i data-lucide="rocket" class="w-7 h-7 text-primary"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-3">LiteSpeed Web Server</h3>
+                    <p class="text-gray-400">3x lebih cepat dari Apache dengan caching built-in untuk performa maksimal website Anda.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-secondary/20 flex items-center justify-center mb-6">
+                        <i data-lucide="shield-check" class="w-7 h-7 text-secondary"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-3">Keamanan Proaktif</h3>
+                    <p class="text-gray-400">Imunify360 protection, malware scanning otomatis, dan firewall yang selalu update.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-accent/20 flex items-center justify-center mb-6">
+                        <i data-lucide="refresh-cw" class="w-7 h-7 text-accent"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-3">Backup Otomatis</h3>
+                    <p class="text-gray-400">Backup harian mingguan, dan bulanan tersimpan di offsite location terpisah.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-green-500/20 flex items-center justify-center mb-6">
+                        <i data-lucide="headphones" class="w-7 h-7 text-green-400"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-3">Support 24/7/365</h3>
+                    <p class="text-gray-400">Tim support teknis Indonesia siap memb via live chat, ticket, dan WhatsApp kapan saja.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-500/20 flex items-center justify-center mb-6">
+                        <i data-lucide="globe" class="w-7 h-7 text-orange-400"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-3">Data Center Lokal</h3>
+                    <p class="text-gray-400">Server berada di Jakarta dan Singapore untuk latensi terendah ke pengunjung Indonesia.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-8 hover:transform hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-pink-500/20 flex items-center justify-center mb-6">
+                        <i data-lucide="code" class="w-7 h-7 text-pink-400"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-3">Developer Friendly</h3>
+                    <p class="text-gray-400">Support PHP 8.x, Node.js, Python, Git, SSH access, dan staging environment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20"></div>
+        <div class="absolute inset-0 grid-pattern"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="font-display font-bold text-4xl md:text-6xl mb-6">Siap Memulai?</h2>
+            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Bergabung dengan 50,000+ website yang sudah trust NexaCloud. 
+                Garansi 30 hari uang kembali tanpa syarat.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-dark px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition-all transform hover:scale-105">
+                    Mulai Gratis 14 Hari
+                </button>
+                <button class="border-2 border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition-all">
+                    Hubungi Sales
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
+                            <i data-lucide="cloud" class="text-white w-6 h-6"></i>
+                        </div>
+                        <span class="font-display font-bold text-2xl">Nexa<span class="text-primary">Cloud</span></span>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-sm">
+                        Provider cloud hosting Indonesia dengan performa enterprise. 
+                        Melayani dengan teknologi terkini dan support lokal 24/7.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary/20 transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary/20 transition-all">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary/20 transition-all">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Produk</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Domain</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Web Hosting</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">VPS Cloud</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Dedicated Server</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">SSL Certificate</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Perusahaan</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Karir</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Partner</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Support</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Status Server</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Knowledge Base</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Tutorial</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">© 2024 NexaCloud. All rights reserved.</p>
+                <div class="flex gap-6 text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">SLA</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass');
+            } else {
+                navbar.classList.remove('glass');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add glow effect on mouse move for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                card.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.05))`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.background = '';
+            });
+        });
+    </script>
+</body>
+</html>
